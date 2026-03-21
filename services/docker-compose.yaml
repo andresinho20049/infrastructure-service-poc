@@ -1,0 +1,2 @@
+include:
+  - './project-cost-manager/docker-compose.yaml'

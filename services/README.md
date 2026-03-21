@@ -6,3 +6,6 @@ This architecture consists of **Authorization Server**, **Gateway**, **Discovery
 **Key Benefits:**
 *   **Secure Microservice**: Only authorized clients have access, reducing the attack surface.
 *   **Decoupling Concerns**: OAuth2 handles authentication and authorization, allowing focus on core functionality.
+
+## Product
+*   **[Project Cost Manager](project-cost-manager/README.md)**
