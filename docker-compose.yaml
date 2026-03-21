@@ -1,0 +1,10 @@
+name: integration-service
+
+include:
+  - ./infrastructure/docker-compose.yaml
+  - ./services/docker-compose.yaml
+  - ./ui/docker-compose.yaml
+
+networks:
+  default:
+    name: nt-integration-service
