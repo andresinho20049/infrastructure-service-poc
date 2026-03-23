@@ -58,7 +58,7 @@ Navigate through the modules below to understand different perspectives of the s
 
 ## 🤝 Contribution and Governance
 This project follows the **Vertical and Platform Squads** model:
-* Changes to the `/infrastructure` folder require approval from the **Architecture/Platform** team.
+* Changes to the `/core` folder require approval from the **Architecture/Platform** team.
 * New services must be created within `/services` following the standard defined in `ADR-0001`.
 
 **Last Updated:** March 2026

@@ -9,7 +9,7 @@ Accepted (Proposed)
 The CLIENT (Telefónica) requires a highly complex technical solution that supports multiple business domains, stringent security requirements, and continuous evolution (RFP Chapter 2). The application must demonstrate maturity in distributed and event-driven architecture (EDA), ensuring low coupling and high cohesion (RFP Chapters 5 and 6).
 
 ## Architectural Decision
-We opted for a microservices architecture based on **Spring Cloud**, using an infrastructure ecosystem decoupled from the business code:
+We opted for a microservices architecture based on **Spring Cloud**, using an core ecosystem decoupled from the business code:
 1. **API Gateway (Spring Cloud Gateway):** Single point of entry with security filters and logs.
 2. **Service Discovery (Eureka):** Dynamic instance registration for horizontal scalability.
 3. **Authorization Server (OAuth2/JWT):** Centralization of identity, allowing modular exchange (e.g., Keycloak).
@@ -17,8 +17,8 @@ We opted for a microservices architecture based on **Spring Cloud**, using an in
 
 ## Justification and Advantages (Related to the RFP)
 ### 1. Decoupling and Cohesion (RFP Chapter 5)
-* **Decision:** Total separation between Infrastructure services (`infrastructure/`) and Business services (`services/`).
-* **Advantage:** Business developers focus only on the rule (e.g., Change Management), while the core security and monitoring is inherited from the infrastructure. This meets the criterion of **Clear separation of responsibilities**.
+* **Decision:** Total separation between Infrastructure services (`core/`) and Business services (`services/`).
+* **Advantage:** Business developers focus only on the rule (e.g., Change Management), while the core security and monitoring is inherited from the core. This meets the criterion of **Clear separation of responsibilities**.
 
 ### 2. Progressive Security (RFP Chapter 11)
 * **Decision:** Implementation of a centralized `Authorization Server` with JWT token validation on the Resource Servers.
