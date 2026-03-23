@@ -1,6 +1,6 @@
 [to go back](/.docs/README.md)
 
-# ADR 0003: Deployment Orchestration Manager (DOM) - Scenario 2 Strategy
+# ADR 0005: Deployment Orchestration Manager (DOM) - Scenario 2 Strategy
 
 ## Status
 **Proposed**

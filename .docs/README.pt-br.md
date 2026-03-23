@@ -67,7 +67,7 @@ Navegue pelos módulos abaixo para entender diferentes perspectivas do sistema:
 ## 🤝 Contribuição e Governança
 
 Este projeto segue o modelo de **Squads de Vertical e Plataforma**:
-* Alterações na pasta `/infrastructure` requerem aprovação do time de **Arquitetura/Plataforma**.
+* Alterações na pasta `/core` requerem aprovação do time de **Arquitetura/Plataforma**.
 * Novos serviços devem ser criados dentro de `/services` seguindo o padrão definido no `ADR-0001`.
 
 **Última Atualização:** Março de 2026

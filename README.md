@@ -4,12 +4,12 @@ This project is a **Solution Demonstration (POC)** developed for the Telefónica
 
 
 ## 🏗 Architecture Overview
-The system follows a **Domain-Oriented Modular Monorepo** strategy. This ensures that Platform Engineering (Infrastructure) and Product Domains (Business Services) evolve at different paces while maintaining a unified security contract.
+The system follows a **Domain-Oriented Modular Monorepo** strategy. This ensures that Platform Engineering (Core) and Product Domains (Business Services) evolve at different paces while maintaining a unified security contract.
 
 ## Core Components:
-- **[Authorization Server](/infrastructure/authorization-server/README.md):** The IAM (Identity & Access Management) hub. It centralizes security logic, preventing "security silos" across microservices.
-- **[OAuth2 Gateway](/infrastructure/oauth2-client-gateway/README.md):** Acts as the single entry point. It implements the **BFF (Backend For Frontend)** pattern, handling session management and routing.
-- **[Discovery Service](/infrastructure/discovery-service/README.md):** Service Registry (Eureka) providing dynamic load balancing and fault tolerance.
+- **[Authorization Server](/core/authorization-server/README.md):** The IAM (Identity & Access Management) hub. It centralizes security logic, preventing "security silos" across microservices.
+- **[OAuth2 Gateway](/core/oauth2-client-gateway/README.md):** Acts as the single entry point. It implements the **BFF (Backend For Frontend)** pattern, handling session management and routing.
+- **[Discovery Service](/core/discovery-service/README.md):** Service Registry (Eureka) providing dynamic load balancing and fault tolerance.
 - **[Resource Servers (Business Services)](/services/README.md):** Agnostic to security implementation, these services focus 100% on business rules (e.g., Change Management, Cost Tracking).
 - **[UI Integration Hub](/ui/README.md):** A decoupled Next.js portal that consumes the ecosystem via the secure Gateway.
     
@@ -19,7 +19,7 @@ Our repository structure is a direct response to **Telefónica RFP Chapters 2, 5
 |**Strategic Pillar**|**Implementation Benefit**|
 |---|---|
 |**Plug & Play Development**|New services inherit OAuth2/JWT and Discovery automatically, accelerating _Time-to-Market_.|
-|**Squad Scalability**|Infrastructure and Business folders have distinct lifecycles, allowing "Two-Pizza Teams" to own specific domains.|
+|**Squad Scalability**|Core and Business folders have distinct lifecycles, allowing "Two-Pizza Teams" to own specific domains.|
 |**Controlled Polyglotism**|Supports Spring Boot (GraphQL/Queries) and Quarkus (EDA/High-performance consumers) in the same domain.|
 |**RFP Compliance**|Centralized logging and Correlation IDs via Gateway meet strict audit and traceability requirements.|
 
@@ -29,15 +29,15 @@ Our repository structure is a direct response to **Telefónica RFP Chapters 2, 5
 - **API/Data:** GraphQL, REST, PostgreSQL 17.
 - **Security:** OAuth2, OpenID Connect (OIDC), JWT, RBAC.
 - **Frontend:** Node.js 23, Next.js 15.1, React 19, TypeScript.
-- **Infrastructure:** Docker, Kubernetes (Kustomize), GitHub Actions.
+- **Core:** Docker, Kubernetes (Kustomize), GitHub Actions.
     
 
 ## 🚀 Getting Started
-To orchestrate the entire ecosystem (Infrastructure + Services) locally:
+To orchestrate the entire ecosystem (Core + Services) locally:
 
 1. **Clone the repository:**
     ```bash
-    git clone https://github.com/andresinho20049/infrastructure-service-poc
+    git clone https://github.com/andresinho20049/core-service-poc
     ```
     
 2. **Environment Setup:**
@@ -60,7 +60,7 @@ To protect the Technical Change (CHG) data, we implement a secure authentication
     
 
 ## 📈 Business Value & Scalability
-- **Decoupled Evolution:** Business logic in `/services` is physically separated from `/infrastructure`, preventing technical debt from stalling product features.
+- **Decoupled Evolution:** Business logic in `/services` is physically separated from `/core`, preventing technical debt from stalling product features.
 - **Operational Agility:** The structure allows a smooth transition to a **Multi-repo** model if a specific domain reaches high maturity.
 - **Cost Efficiency:** Horizontal scaling allows the Contratante to scale only the necessary "Vertical Slices" (e.g., scaling the Consumer during peak deploy windows).
     
